@@ -1,0 +1,17 @@
+⇾ Compiling targets with crytic-compile
+⇾ Running command:
+/opt/homebrew/bin/crytic-compile . --export-format solc --foundry-out-dir=out --foundry-compile-all
+⇾ Finished compiling targets in 44s
+⇾ No Slither cached results found at slither_results.json
+⇾ Running Slither:
+/Users/mac/.local/bin/slither . --ignore-compile --print echidna --json -
+warn Failed to run slither
+‣ exit status 1
+⇾ Initializing corpus
+⇾ Setting up test chain
+error Failed to initialize the test chain
+‣ deploying GameInvariants returned a failed status: execution reverted
+‣ [1m[Execution Trace][0m
+ => [1m[33m[creation] [0m[0mGameInvariants.constructor() (addr=0xA647ff3c36cFab592509E13860ab8c4F28781a66, value=72057594037927935, sender=0x30000)
+	 => [1m[31m[revert][0m[0m
+

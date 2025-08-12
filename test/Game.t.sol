@@ -33,7 +33,7 @@ contract GameTest is Test {
         vm.deal(maliciousActor, 10 ether);
 
         vm.startPrank(deployer);
-        game = new Game( 
+        game = new Game(
             INITIAL_CLAIM_FEE,
             GRACE_PERIOD,
             FEE_INCREASE_PERCENTAGE,
@@ -44,6 +44,25 @@ contract GameTest is Test {
 
     function testConstructor_RevertInvalidGracePeriod() public {
         vm.expectRevert("Game: Grace period must be greater than zero.");
-        new Game(INITIAL_CLAIM_FEE, 0, FEE_INCREASE_PERCENTAGE, PLATFORM_FEE_PERCENTAGE);
+        new Game(
+            INITIAL_CLAIM_FEE,
+            0,
+            FEE_INCREASE_PERCENTAGE,
+            PLATFORM_FEE_PERCENTAGE
+        );
+    }
+
+    function testPoC_IncorrectRoleCheck_DenialOfService() public {
+        // player1 claims throne
+        vm.startPrank(player1);
+        game.claimThrone{value: INITIAL_CLAIM_FEE}();
+        vm.stopPrank();
+
+        // player2 attempts to claim throne (should succeed but fails)
+        vm.startPrank(player2);
+        uint256 claimFee = game.claimFee();
+        vm.expectRevert("Game: You are already the king. No need to re-claim.");
+        game.claimThrone{value: claimFee}(); // incorrectly reverts
+        vm.stopPrank();
     }
 }
